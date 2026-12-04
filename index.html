@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1430;--bg2:#2c1d4a;--ink:#fff4fa;--mute:#c9bde6;--lilac:#b9a6ff;--blush:#ffc4d8;--butter:#ffe7a3;--mint:#bdeedc;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 60%);color:var(--ink);font-family:Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+canvas#sky,canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+canvas#sky{z-index:0}canvas#fx{z-index:50}
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:0 20px 80px}
+section{padding:56px 0 8px;text-align:center}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1}
+h1{font-size:clamp(2.6rem,11vw,4.6rem);margin:14px 0 10px}
+h1 i{font-weight:400;color:var(--blush)}
+h2{font-size:1.9rem;margin-bottom:8px}
+p.sub{color:var(--mute);max-width:46ch;margin:0 auto 22px;line-height:1.6}
+.moon{width:92px;height:92px;margin:42px auto 0;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,var(--butter) 60%,#f2cf7c);box-shadow:0 0 60px 12px rgba(255,231,163,.35);position:relative;animation:bob 6s ease-in-out infinite}
+.moon:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,.07);left:56px;top:22px;box-shadow:-30px 34px 0 4px rgba(0,0,0,.06)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.name{display:inline-flex;gap:8px;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:6px 8px 6px 16px;backdrop-filter:blur(8px)}
+.name input{background:none;border:0;color:var(--ink);font:600 1rem Nunito;width:9.5em;outline:none}
+.name button{border:0;border-radius:99px;background:var(--lilac);color:#2a1a52;font:800 .85rem Nunito;padding:8px 14px;cursor:pointer}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px auto 0;max-width:460px}
+.tile{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:16px 4px 12px;backdrop-filter:blur(8px);position:relative}
+.tile:nth-child(1){border-color:rgba(185,166,255,.6)}.tile:nth-child(2){border-color:rgba(255,196,216,.6)}.tile:nth-child(3){border-color:rgba(255,231,163,.6)}.tile:nth-child(4){border-color:rgba(189,238,220,.6)}
+.tile b{display:block;font:600 clamp(1.9rem,9vw,2.8rem) Fraunces,serif;font-variant-numeric:tabular-nums}
+.tile span{font-size:.8rem;color:var(--mute)}
+.ring{--p:0;width:170px;height:170px;border-radius:50%;margin:30px auto 0;display:grid;place-items:center;background:conic-gradient(var(--blush) calc(var(--p)*1%),rgba(255,255,255,.1) 0)}
+.ring div{width:146px;height:146px;border-radius:50%;background:var(--bg);display:grid;place-items:center;text-align:center;font-size:.85rem;color:var(--mute)}
+.ring em{font:600 2.6rem Fraunces,serif;color:var(--ink);font-style:normal;display:block;line-height:1}
+.cakewrap{margin:18px auto 0;width:min(320px,86%);cursor:pointer}
+.cakewrap svg{width:100%;height:auto;overflow:visible}
+.flame{transform-origin:center bottom;animation:fl .5s ease-in-out infinite alternate;transition:opacity .4s}
+.out .flame{opacity:0}
+@keyframes fl{to{transform:scale(1.15,.9) rotate(4deg)}}
+.hint{font-size:.9rem;color:var(--mute);margin-top:6px;min-height:1.4em}
+.stars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:440px;margin:20px auto 0}
+.stars button{aspect-ratio:1;border:1px solid var(--line);border-radius:16px;background:var(--glass);color:var(--butter);font-size:1.3rem;cursor:pointer;transition:.25s}
+.stars button.on{background:var(--butter);color:#4a3000;transform:rotate(12deg) scale(1.05)}
+.stars button:focus-visible,.name button:focus-visible,.cakewrap:focus-visible,.env:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+.wish{min-height:92px;margin:18px auto 0;max-width:440px;background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:20px;font:italic 1.2rem/1.5 Fraunces,serif;display:grid;place-items:center}
+.env{display:block;margin:26px auto 0;width:min(340px,92%);background:none;border:0;color:inherit;cursor:pointer;text-align:center;font:inherit}
+.flap{height:150px;background:linear-gradient(160deg,var(--lilac),#8f7ae6);border-radius:18px;position:relative;display:grid;place-items:center;font-size:2.2rem;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.letter{max-height:0;opacity:0;overflow:hidden;transition:max-height .9s ease,opacity .6s;background:#fff6fa;color:#3a2450;border-radius:18px;margin:-20px 14px 0;text-align:left;font:italic 1.08rem/1.7 Fraunces,serif;padding:0 22px}
+.open .letter{max-height:1400px;opacity:1;padding:34px 22px 24px}
+.open .flap{transform:translateY(0)}
+.foot{margin-top:60px;color:var(--mute);font-size:.9rem}
+.balloon{position:absolute;width:44px;pointer-events:none;animation:up 9s ease-in-out infinite alternate}
+@keyframes up{to{transform:translateY(-26px) rotate(5deg)}}
+.hero{position:relative}
+.celebrate .cd,.celebrate .ring{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><canvas id="fx"></canvas>
+<main>
+<section class="hero">
+  <svg class="balloon" style="left:2%;top:90px" viewBox="0 0 44 80"><ellipse cx="22" cy="24" rx="18" ry="22" fill="#ffc4d8"/><path d="M22 46v30" stroke="#c9bde6" fill="none"/></svg>
+  <svg class="balloon" style="right:2%;top:150px;animation-delay:-3s" viewBox="0 0 44 80"><ellipse cx="22" cy="24" rx="18" ry="22" fill="#bdeedc"/><path d="M22 46v30" stroke="#c9bde6" fill="none"/></svg>
+  <svg class="balloon" style="left:8%;top:300px;animation-delay:-5s;width:34px" viewBox="0 0 44 80"><ellipse cx="22" cy="24" rx="18" ry="22" fill="#b9a6ff"/><path d="M22 46v30" stroke="#c9bde6" fill="none"/></svg>
+  <div class="moon" aria-hidden="true"></div>
+  <h1 id="title">Happy Birthday, <i id="nm">Hasini</i></h1>
+  <p class="sub" id="lead">Someone very special turns 17 on the 5th of December.</p>
+  <div class="name"><input id="in" placeholder="Type her/his name" maxlength="24" aria-label="Friend's name"><button id="go">Set name</button></div>
+  <div class="cd" id="cd" role="timer" aria-live="off">
+    <div class="tile"><b id="d">00</b><span>days</span></div>
+    <div class="tile"><b id="h">00</b><span>hours</span></div>
+    <div class="tile"><b id="m">00</b><span>minutes</span></div>
+    <div class="tile"><b id="s">00</b><span>seconds</span></div>
+  </div>
+  <div class="ring" id="ring"><div><span><em id="pct">0%</em>of the year<br>done since last one</span></div></div>
+</section>
+
+<section>
+  <h2>Make a wish</h2>
+  <p class="sub">Tap the cake to blow out the candles.</p>
+  <div class="cakewrap" id="cake" tabindex="0" role="button" aria-label="Blow out the candles">
+  <svg viewBox="0 0 320 300">
+    <ellipse cx="160" cy="280" rx="140" ry="14" fill="rgba(0,0,0,.25)"/>
+    <rect x="30" y="190" width="260" height="82" rx="22" fill="#ffc4d8"/>
+    <path d="M30 206q20 22 40 0t40 0 40 0 40 0 40 0 40 0 30 0v-4a20 20 0 0 0-20-20H50a20 20 0 0 0-20 20z" fill="#fff4fa"/>
+    <rect x="60" y="120" width="200" height="76" rx="20" fill="#b9a6ff"/>
+    <path d="M60 134q18 20 36 0t36 0 36 0 36 0 36 0v-2a14 14 0 0 0-14-14H74a14 14 0 0 0-14 14z" fill="#fff4fa"/>
+    <g fill="#ffe7a3"><circle cx="90" cy="236" r="6"/><circle cx="160" cy="246" r="6"/><circle cx="230" cy="236" r="6"/></g>
+    <g fill="#bdeedc"><circle cx="105" cy="168" r="5"/><circle cx="160" cy="174" r="5"/><circle cx="215" cy="168" r="5"/></g>
+    <g>
+      <rect x="128" y="62" width="14" height="58" rx="6" fill="#bdeedc"/><rect x="178" y="62" width="14" height="58" rx="6" fill="#ffe7a3"/>
+      <text x="135" y="104" font-family="Fraunces,serif" font-size="22" font-weight="600" fill="#3a2450" text-anchor="middle">1</text>
+      <text x="185" y="104" font-family="Fraunces,serif" font-size="22" font-weight="600" fill="#3a2450" text-anchor="middle">7</text>
+      <g class="flame"><path d="M135 58c-9-10-4-20 0-28 4 8 9 18 0 28z" fill="#ffb347"/><path d="M135 56c-4-5-2-10 0-14 2 4 4 9 0 14z" fill="#fff4b0"/></g>
+      <g class="flame" style="animation-delay:-.25s"><path d="M185 58c-9-10-4-20 0-28 4 8 9 18 0 28z" fill="#ffb347"/><path d="M185 56c-4-5-2-10 0-14 2 4 4 9 0 14z" fill="#fff4b0"/></g>
+    </g>
+  </svg></div>
+  <div class="hint" id="hint">Close your eyes. Wish for something big.</div>
+</section>
+
+<section>
+  <h2>17 little wishes</h2>
+  <p class="sub">One star for every year. Tap them all.</p>
+  <div class="stars" id="stars"></div>
+  <div class="wish" id="wish">Pick a star ✨</div>
+</section>
+
+<section>
+  <h2>A note for you</h2>
+  <p class="sub">Tap the envelope.</p>
+  <button class="env" id="env" aria-expanded="false">
+    <div class="flap">💌</div>
+    <div class="letter" id="letter">
+      <p>Heyyy<br>Hasiiiiiiiiiiiiiiiiiiiiii 💜<br>happy birthday 🎂<br><br>Unkuda na iruntha tym romba kammi than, not more than a yr, but still oru nalla bond, nalla understanding namakulla iruku. Enaku rox um neeyum than, enaku vera yara nambavum thonala.<br><br>As this is ur spl day, i want to make sure that how i feel the way with u. Enaku rox kitta kedacha atheh comfort unkuda um kadachuhu.<br><br>I wish nee epothum happy ah irukanum nuh, and un ambition um un ella wish um fulfill aaganumnuh. U were a good companion, supporter to me. Thanks for that. Happy ah epothum iru.<br><br>Un lyf la epo ena prblm nalum enaku kupdu na irupen. Unkuda pakathula irupenanuh theriyathu, but i will surely be with u for ur support.<br><br>Once again, happy birthday 🎉</p>
+    </div>
+  </button>
+</section>
+<p class="foot" style="text-align:center">Made with love, for the 5th of December 💫</p>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+// name
+var nm='Hasini';
+function setName(v){nm=(v||'').trim()||'you';$('nm').textContent=nm;document.querySelectorAll('.nn').forEach(function(n){n.textContent=nm});try{localStorage.setItem('bdname',nm==='you'?'':nm)}catch(e){}}
+setName(nm);if(nm!=='you')$('in').value=nm;
+$('go').onclick=function(){setName($('in').value);burst(innerWidth/2,200,40)};
+$('in').onkeydown=function(e){if(e.key==='Enter')$('go').click()};
+// countdown
+var BM=11,BD=5,BY=2009;
+function pad(n){return String(n).padStart(2,'0')}
+function tick(){
+  var n=new Date(),y=n.getFullYear(),t=new Date(y,BM,BD),e=new Date(y,BM,BD+1);
+  if(n>=e){y++;t=new Date(y,BM,BD)}
+  var today=n>=new Date(n.getFullYear(),BM,BD)&&n<new Date(n.getFullYear(),BM,BD+1);
+  document.body.classList.toggle('celebrate',today);
+  if(today){
+    $('lead').textContent='It\u2019s today! You\u2019re officially '+(n.getFullYear()-BY)+'. Enjoy every minute.';
+    if(!tick.done){tick.done=1;setTimeout(function(){for(var i=0;i<6;i++)setTimeout(function(){burst(Math.random()*innerWidth,Math.random()*innerHeight*.5,50)},i*400)},700)}
+    return}
+  var ms=t-n,s=Math.floor(ms/1000);
+  $('d').textContent=pad(Math.floor(s/86400));$('h').textContent=pad(Math.floor(s%86400/3600));
+  $('m').textContent=pad(Math.floor(s%3600/60));$('s').textContent=pad(s%60);
+  $('lead').textContent='Someone very special turns '+(y-BY)+' on the 5th of December.';
+  var prev=new Date(y-1,BM,BD),p=Math.round((n-prev)/(t-prev)*100);
+  $('ring').style.setProperty('--p',p);$('pct').textContent=p+'%';
+}
+tick();setInterval(tick,1000);
+// sky
+var sk=$('sky'),sc=sk.getContext('2d'),st=[];
+function rs(){sk.width=innerWidth;sk.height=innerHeight;st=[];for(var i=0;i<90;i++)st.push({x:Math.random()*sk.width,y:Math.random()*sk.height,r:Math.random()*1.6+.3,p:Math.random()*6})}
+rs();addEventListener('resize',rs);
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function sky(t){sc.clearRect(0,0,sk.width,sk.height);st.forEach(function(a){sc.globalAlpha=.4+.6*Math.abs(Math.sin(t/1200+a.p));sc.fillStyle='#fff4fa';sc.beginPath();sc.arc(a.x,a.y,a.r,0,7);sc.fill()});if(!calm)requestAnimationFrame(sky)}
+requestAnimationFrame(sky);
+// confetti
+var fx=$('fx'),fc=fx.getContext('2d'),ps=[],run=false,cols=['#b9a6ff','#ffc4d8','#ffe7a3','#bdeedc','#fff4fa'];
+function fr(){fx.width=innerWidth;fx.height=innerHeight}fr();addEventListener('resize',fr);
+function burst(x,y,n){for(var i=0;i<n;i++){var a=Math.random()*6.28,v=Math.random()*7+2;ps.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,c:cols[i%5],r:Math.random()*5+3,l:100+Math.random()*60,rot:Math.random()*6,h:Math.random()<.3})}if(!run){run=true;requestAnimationFrame(loop)}}
+function loop(){fc.clearRect(0,0,fx.width,fx.height);ps=ps.filter(function(p){return p.l>0});ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.vx*=.99;p.l--;p.rot+=.15;fc.globalAlpha=Math.min(1,p.l/30);fc.fillStyle=p.c;fc.save();fc.translate(p.x,p.y);fc.rotate(p.rot);if(p.h){fc.beginPath();fc.arc(0,0,p.r/1.5,0,7);fc.fill()}else fc.fillRect(-p.r,-p.r/2,p.r*2,p.r);fc.restore()});if(ps.length)requestAnimationFrame(loop);else run=false}
+// cake
+var cake=$('cake'),lit=true;
+function toggle(){var r=cake.getBoundingClientRect();
+  if(lit){lit=false;cake.classList.add('out');$('hint').textContent='Wish made. It\u2019s going to come true. 💫';burst(r.left+r.width/2,r.top+60,70)}
+  else{lit=true;cake.classList.remove('out');$('hint').textContent='Relit! Tap again to blow them out.'}}
+cake.onclick=toggle;cake.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
+// wishes
+var W=['May your year be as soft and bright as this night sky.','More laughter than worries, always.','Dreams that you work for and actually reach.','Friends who feel like home.','Great marks without the all-nighters.','A playlist that gets every mood right.','Plenty of cake. Always the bigger slice.','Courage for the scary, exciting things.','Rest days that feel like holidays.','Good news arriving when you least expect it.','Confidence that stays even on bad hair days.','Adventures worth telling stories about.','Kindness coming back to you, doubled.','Little joys: chai, rain, favourite songs.','Time for what you love.','A heart that stays gentle and strong.','Seventeen is just the start. The best is ahead. ✨'];
+var sg=$('stars'),seen={};
+W.forEach(function(w,i){var b=document.createElement('button');b.textContent='\u2605';b.setAttribute('aria-label','Wish '+(i+1));
+  b.onclick=function(){b.classList.add('on');seen[i]=1;$('wish').textContent=w;var r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top,14);
+    if(Object.keys(seen).length===17)setTimeout(function(){$('wish').textContent='All 17 found. Happy birthday, '+nm+'! 🎉';burst(innerWidth/2,innerHeight/2,90)},500)};
+  sg.appendChild(b)});
+// envelope
+$('env').onclick=function(){var o=this.classList.toggle('open');this.setAttribute('aria-expanded',o);if(o)burst(innerWidth/2,innerHeight*.6,40)};
+})();
+</script>
+</body>
+</html>
